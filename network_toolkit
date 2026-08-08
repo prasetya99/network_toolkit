@@ -1,0 +1,199 @@
+@echo off
+title NETWORK TROUBLESHOOT TOOLKIT - Github By. prasetya99
+chcp 65001 >nul
+
+:: Definisi Warna ANSI Escape Codes
+set "ESC="
+set "G=%ESC%[92m"   :: Green (Hijau Neon)
+set "C=%ESC%[96m"   :: Cyan (Biru Muda)
+set "Y=%ESC%[93m"   :: Yellow (Kuning)
+set "R=%ESC%[91m"   :: Red (Merah)
+set "P=%ESC%[95m"   :: Purple / Magenta
+set "W=%ESC%[97m"   :: White (Putih Terang)
+set "RESET=%ESC%[0m":: Reset Warna Ke Normal
+
+:menu
+cls
+echo %C%===================================================%RESET%
+echo %G%     ISENG ISENG BUAT NGURANGIN KERJAAN IT V.1.1   %RESET%
+echo %G%             UNTUK FO DARI KAKAK FIRGY             %RESET%
+echo %C%===================================================%RESET%
+echo %Y% 1.%W% Show IP Configuration
+echo %Y% 2.%W% Flush DNS Cache
+echo %Y% 3.%W% Release IP Address
+echo %Y% 4.%W% Renew IP Address
+echo %Y% 5.%W% Reset Winsock
+echo %Y% 6.%W% Reset TCP/IP Stack
+echo %Y% 7.%W% Ping Google
+echo %Y% 8.%W% Network Statistics
+echo %Y% 9.%W% Open Network Connections
+echo %Y%10.%W% Open Wi-Fi Settings
+echo %P%11.%W% Full Network Repair %R%(Deep Fix)%RESET%
+echo %G%12.%W% AP ^& DHCP Diagnostics %G% %RESET%
+echo %C%13.%W% Run Speedtest %C%(Opens Browser)%RESET%
+echo %R%14.%W% Exit
+echo %C%===================================================%RESET%
+echo.
+set /p opt="%G%┌──[%W%User@Network-Toolkit%G%]%RESET%
+set /p opt="%G%└─%Y% Select Option [1-14]: %W%"
+
+if "%opt%"=="1" goto opt1
+if "%opt%"=="2" goto opt2
+if "%opt%"=="3" goto opt3
+if "%opt%"=="4" goto opt4
+if "%opt%"=="5" goto opt5
+if "%opt%"=="6" goto opt6
+if "%opt%"=="7" goto opt7
+if "%opt%"=="8" goto opt8
+if "%opt%"=="9" goto opt9
+if "%opt%"=="10" goto opt10
+if "%opt%"=="11" goto opt11
+if "%opt%"=="12" goto opt12
+if "%opt%"=="13" goto opt13
+if "%opt%"=="14" exit
+goto menu
+
+:opt1
+cls
+echo %G%[+] Executing: Show IP Configuration...%RESET%
+echo.
+ipconfig /all
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt2
+cls
+echo %G%[+] Executing: Flush DNS Cache...%RESET%
+echo.
+ipconfig /flushdns
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt3
+cls
+echo %Y%[*] Executing: Release IP Address...%RESET%
+echo.
+ipconfig /release
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt4
+cls
+echo %G%[+] Executing: Renew IP Address...%RESET%
+echo.
+ipconfig /renew
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt5
+cls
+echo %Y%[*] Executing: Reset Winsock...%RESET%
+echo.
+netsh winsock reset
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt6
+cls
+echo %Y%[*] Executing: Reset TCP/IP Stack...%RESET%
+echo.
+netsh int ip reset
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt7
+cls
+echo %G%[+] Pinging Google Server (google.com)...%RESET%
+echo.
+ping google.com -n 5
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt8
+cls
+echo %G%[+] Analyzing Network Statistics...%RESET%
+echo.
+netstat -an
+echo.
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt9
+cls
+echo %G%[+] Opening Network Connections...%RESET%
+start ncpa.cpl
+goto menu
+
+:opt10
+cls
+echo %G%[+] Opening Wi-Fi Settings...%RESET%
+start ms-settings:network-wifi
+goto menu
+
+:opt11
+cls
+echo %R%[!] WARNING: Running Full Network Repair Process...%RESET%
+echo.
+ipconfig /flushdns
+ipconfig /release
+ipconfig /renew
+netsh winsock reset
+netsh int ip reset
+echo.
+echo %G%[SUCCESS] Repairs complete. Restart recommended.%RESET%
+echo %C%---------------------------------------------------%RESET%
+pause
+goto menu
+
+:opt12
+cls
+echo %C%===================================================%RESET%
+echo %G%        ACCESS POINT ^& DHCP DIAGNOSTIC TOOL       %RESET%
+echo %C%===================================================%RESET%
+echo.
+set /p ap_ip="%Y%[?] Enter Access Point IP (e.g. 192.168.0.1): %W%"
+if "%ap_ip%"=="" goto menu
+
+echo.
+echo %G%[1/2] Testing Connection to Target AP (%ap_ip%)...%RESET%
+ping %ap_ip% -n 4
+echo.
+echo %C%---------------------------------------------------%RESET%
+echo.
+echo %Y%[2/2] Requesting New DHCP Lease from AP...%RESET%
+echo %R%[-] Releasing current IP address...%RESET%
+cmd /c "ipconfig /release"
+
+echo.
+echo %G%[+] Requesting new IP from DHCP...%RESET%
+cmd /c "ipconfig /renew"
+
+echo.
+echo %C%===================================================%RESET%
+echo %G%[COMPLETE] Diagnostic finished.%RESET%
+echo %Y%Note: If Renew process took > 5s, AP DHCP Service is Lagging/Overloaded.%RESET%
+echo %C%===================================================%RESET%
+echo.
+pause
+goto menu
+
+:opt13
+cls
+echo %C%[+] Opening Speedtest (Auto-Start) in browser...%RESET%
+start https://www.speedtest.net/run
+goto menu
